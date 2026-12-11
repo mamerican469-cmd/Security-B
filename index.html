@@ -102,6 +102,21 @@ textarea{resize:vertical}
 .av.xl{width:104px;height:104px;font-size:2.6rem;border:4px solid var(--card)}
 .rk{display:inline-block;background:linear-gradient(135deg,#F2C14E,#B8860B);color:#2B1D00;font-weight:600;font-size:.8rem;padding:3px 14px;border-radius:99px;margin-inline-end:6px}
 .pb .stats{margin:20px 0}
+.hero.big svg.mascot{display:block;margin:12px auto 0;width:min(80%,250px);overflow:visible;cursor:pointer}
+@keyframes bob{50%{transform:translateY(3px)}}
+@keyframes tap{50%{transform:translateY(-3px)}}
+@keyframes flick{0%,100%{opacity:1}45%{opacity:.5}50%{opacity:1}80%{opacity:.7}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes lid{0%,90%,100%{transform:scaleY(0)}94%{transform:scaleY(1)}}
+.m-fig{animation:bob 3s ease-in-out infinite}
+.m-hl{animation:tap .35s ease-in-out infinite}
+.m-hr{animation:tap .35s ease-in-out .17s infinite}
+.m-scr{animation:flick 2.4s linear infinite}
+.m-ico{animation:float 3s ease-in-out infinite}
+.lid{transform-box:fill-box;transform-origin:50% 0;animation:lid 5s infinite}
+#bub{opacity:0;transition:opacity .2s;pointer-events:none}
+#bub.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.mascot *{animation:none!important}}
 .ov{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:16px;background:rgba(8,20,17,.6)}
 .who{display:flex;align-items:center;gap:14px}
 .sw{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
@@ -138,6 +153,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const COLORS=["#0B6B5B","#E8A317","#3A6FD8","#C2392B","#7B4FD1","#D6559B"];
 let user=null,isAdmin=false,loaded=false,view="home",SUB=[],SEM=[],QS=[],MY={},RES={},ME={},cs=null,cm="all",armed=null,msg="",lm="",pc=null,pf=null,pp,PD=null,WL=false,NEW=false,unsubs=[];
 const LOGO=n=>`<svg width="${n}" height="${n}" viewBox="0 0 64 64" role="img" aria-label="شعار المنصة"><path d="M32 4 55 12v18c0 15-10 26-23 31C19 56 9 45 9 30V12Z" fill="#0B6B5B" stroke="#3FC3A8" stroke-width="2"/><path d="M32 10 49 16v14c0 11-7 20-17 24C22 50 15 41 15 30V16Z" fill="none" stroke="#3FC3A8" stroke-opacity=".35"/><circle cx="32" cy="27" r="7" fill="#E7F1EE"/><path d="M29 32h6l2 14H27Z" fill="#E7F1EE"/><circle cx="32" cy="27" r="2.5" fill="#12302B"/></svg>`;
+const MASC=`<svg class="mascot" viewBox="0 0 240 190" role="img" aria-label="طالب ملثم بعيون جاحظة يكتب على حاسوب ويراقبك"><defs><radialGradient id="gl" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#3FC3A8" stop-opacity=".45"/><stop offset="1" stop-color="#3FC3A8" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="120" cy="150" rx="105" ry="40" fill="url(#gl)"/>
+<text class="m-ico" x="14" y="40" font-size="20">💾</text><text class="m-ico" x="204" y="46" font-size="20" style="animation-delay:-1s">🔐</text><text class="m-ico" x="10" y="118" font-size="18" style="animation-delay:-2s">🖱️</text><text class="m-ico" x="208" y="122" font-size="18" style="animation-delay:-.5s">⌨️</text>
+<g class="m-fig"><path d="M52 152Q54 104 90 96L150 96Q186 104 188 152Z" fill="#16302B"/><ellipse cx="120" cy="58" rx="46" ry="50" fill="#16302B" stroke="#3FC3A8" stroke-width="1.5"/><ellipse cx="120" cy="62" rx="33" ry="34" fill="#050b0a"/>
+<circle cx="106" cy="58" r="14" fill="#fff"/><circle cx="136" cy="56" r="15" fill="#fff"/>
+<g id="pl"><circle cx="106" cy="59" r="5.5" fill="#050b0a"/><circle cx="104" cy="56.5" r="1.6" fill="#fff"/></g>
+<g id="pr"><circle cx="136" cy="57" r="6" fill="#050b0a"/><circle cx="134" cy="54.5" r="1.6" fill="#fff"/></g>
+<circle class="lid" cx="106" cy="58" r="14.5" fill="#050b0a"/><circle class="lid" cx="136" cy="56" r="15.5" fill="#050b0a"/>
+<path d="M92 39Q105 31 118 38M126 36Q140 29 150 38" stroke="#93AEA8" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M89 74Q120 66 151 74L148 98Q120 110 92 98Z" fill="#1F6F62"/><path d="M96 84Q120 90 144 84" stroke="#3FC3A8" stroke-width="2" fill="none"/></g>
+<rect x="62" y="112" width="116" height="42" rx="5" fill="#0F1E1C" stroke="#3FC3A8" stroke-width="1.5"/>
+<text class="m-scr" x="120" y="140" text-anchor="middle" font-size="17" fill="#3FC3A8" font-family="monospace">&lt;/&gt;</text>
+<rect x="50" y="154" width="140" height="7" rx="3" fill="#27413D"/>
+<ellipse class="m-hl" cx="92" cy="150" rx="10" ry="6" fill="#16302B" stroke="#3FC3A8"/><ellipse class="m-hr" cx="148" cy="150" rx="10" ry="6" fill="#16302B" stroke="#3FC3A8"/>
+<g id="bub"><rect x="158" y="4" width="78" height="28" rx="8" fill="#E7F1EE"/><text x="197" y="23" text-anchor="middle" font-size="14" fill="#12302B">أراقبك</text></g></svg>`;
 const orow=()=>`<div class="orow"><input class="oi" maxlength="100" placeholder="نص الخيار"><button class="mk" data-act="mark" aria-pressed="false">صحيح</button><button class="ghost danger sm" data-act="rmopt" aria-label="حذف الخيار">×</button></div>`;
 const LV=[["مستجد",0],["مدافع",5],["محلل",15],["خبير أمني",30]];
 const tally=()=>{const list=QS.filter(q=>MY[q.id]!==undefined);return{a:list.length,c:list.filter(q=>MY[q.id]===q.ans).length,list}};
@@ -207,7 +237,7 @@ function fillSel(){
   [["#fsub",SUB],["#fsem",SEM]].forEach(([s,a])=>{const e=$(s);if(!e)return;const v=e.value;e.innerHTML=a.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("");if(a.some(x=>x.id===v))e.value=v})
 }
 function render(){
-  $("#head").innerHTML=user?`<header class="hero hh">${LOGO(40)}<div><h1>منصة الاستفتاءات</h1><p>اختر مادتك وسجّل رأيك.</p></div></header>`:`<header class="hero big">${LOGO(96)}<h1>منصة الاستفتاءات</h1><p>لطلبة الأمن السيبراني</p><p class="term">الجلسة جاهزة<span class="cur"></span></p></header>`;
+  $("#head").innerHTML=user?`<header class="hero hh">${LOGO(40)}<div><h1>منصة الاستفتاءات</h1><p>اختر مادتك وسجّل رأيك.</p></div></header>`:`<header class="hero big">${LOGO(56)}<h1>منصة الاستفتاءات</h1><p>لطلبة الأمن السيبراني</p>${MASC}<p class="term">الجلسة جاهزة<span class="cur"></span></p></header>`;
   $("#nav").hidden=!user;$("#adm").hidden=!isAdmin;
   if(!isAdmin&&view==="admin")view="home";
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===view));
@@ -224,8 +254,18 @@ document.addEventListener("change",e=>{
   if(e.target.id!=="pfile"||!e.target.files[0])return;
   const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=160;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);stash();pp=c.toDataURL("image/jpeg",.8);render()};im.src=r.result};r.readAsDataURL(e.target.files[0]);
 });
+document.addEventListener("pointermove",e=>{
+  const g=$(".mascot");if(!g)return;
+  const r=g.getBoundingClientRect(),k=r.width/240;
+  [["#pl",106,58,7],["#pr",136,56,8]].forEach(([id,cx,cy,m])=>{
+    const dx=e.clientX-(r.left+cx*k),dy=e.clientY-(r.top+cy*k),d=Math.hypot(dx,dy)||1,f=Math.min(1,d/(50*k));
+    $(id).setAttribute("transform",`translate(${(dx/d*m*f).toFixed(2)} ${(dy/d*m*f).toFixed(2)})`)
+  })
+});
 const ferr=m=>{const e=$("#ferr");if(e)e.textContent=m};
+let bt;
 document.addEventListener("click",e=>{
+  if(e.target.closest(".mascot")){const b=$("#bub");b.classList.add("on");clearTimeout(bt);bt=setTimeout(()=>b.classList.remove("on"),1800);return}
   const tab=e.target.closest(".tab");
   if(tab){view=tab.dataset.v;armed=null;msg="";pc=null;pf=null;pp=undefined;PD=null;return render()}
   const el=e.target.closest("[data-act]");if(!el)return;
