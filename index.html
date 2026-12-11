@@ -86,6 +86,22 @@ textarea{resize:vertical}
 @media (prefers-reduced-motion:reduce){.cur{animation:none}}
 .hh{display:flex;align-items:center;gap:12px;padding:14px 18px}
 .hh h1{margin:0;font-size:1.2rem}
+[hidden]{display:none!important}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 16%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.orow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.orow input{margin:0;flex:1}
+.mk{flex:none;font:inherit;font-size:.82rem;cursor:pointer;border:1px solid var(--line);background:none;color:var(--muted);border-radius:8px;padding:9px 10px}
+.mk[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:var(--on);font-weight:600}
+.gh{margin:22px 0 10px;font-size:1rem;color:var(--accent);font-weight:600}
+.pf{padding:0;overflow:hidden}
+.cv{height:120px;background:radial-gradient(120% 140% at 85% 0%,#1B4A41 0%,#0C1917 62%);position:relative}
+.cv::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(63,195,168,.08) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(63,195,168,.08) 1px,transparent 1px) 0 0/22px 22px}
+.pb{padding:0 20px 24px;text-align:center}
+.pav{display:flex;justify-content:center;margin-top:-56px;position:relative}
+.av.xl{width:104px;height:104px;font-size:2.6rem;border:4px solid var(--card)}
+.rk{display:inline-block;background:linear-gradient(135deg,#F2C14E,#B8860B);color:#2B1D00;font-weight:600;font-size:.8rem;padding:3px 14px;border-radius:99px;margin-inline-end:6px}
+.pb .stats{margin:20px 0}
 .ov{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:16px;background:rgba(8,20,17,.6)}
 .who{display:flex;align-items:center;gap:14px}
 .sw{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
@@ -122,14 +138,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const COLORS=["#0B6B5B","#E8A317","#3A6FD8","#C2392B","#7B4FD1","#D6559B"];
 let user=null,isAdmin=false,loaded=false,view="home",SUB=[],SEM=[],QS=[],MY={},RES={},ME={},cs=null,cm="all",armed=null,msg="",lm="",pc=null,pf=null,pp,PD=null,WL=false,NEW=false,unsubs=[];
 const LOGO=n=>`<svg width="${n}" height="${n}" viewBox="0 0 64 64" role="img" aria-label="شعار المنصة"><path d="M32 4 55 12v18c0 15-10 26-23 31C19 56 9 45 9 30V12Z" fill="#0B6B5B" stroke="#3FC3A8" stroke-width="2"/><path d="M32 10 49 16v14c0 11-7 20-17 24C22 50 15 41 15 30V16Z" fill="none" stroke="#3FC3A8" stroke-opacity=".35"/><circle cx="32" cy="27" r="7" fill="#E7F1EE"/><path d="M29 32h6l2 14H27Z" fill="#E7F1EE"/><circle cx="32" cy="27" r="2.5" fill="#12302B"/></svg>`;
+const orow=()=>`<div class="orow"><input class="oi" maxlength="100" placeholder="نص الخيار"><button class="mk" data-act="mark" aria-pressed="false">صحيح</button><button class="ghost danger sm" data-act="rmopt" aria-label="حذف الخيار">×</button></div>`;
+const LV=[["مستجد",0],["مدافع",5],["محلل",15],["خبير أمني",30]];
+const tally=()=>{const list=QS.filter(q=>MY[q.id]!==undefined);return{a:list.length,c:list.filter(q=>MY[q.id]===q.ans).length,list}};
+const lvl=c=>{let i=0;LV.forEach((l,k)=>{if(c>=l[1])i=k});const n=LV[i+1];return{name:LV[i][0],next:n,pct:n?Math.round((c-LV[i][1])*100/(n[1]-LV[i][1])):100}};
 const FRN=["بدون إطار","ذهبي","زمردي","بنفسجي","قوس قزح","ملكي"];
 const av=(d,sz)=>{d=d||{};const c=`av ${sz||""}`,i=d.photo?`<img class="${c} ph" src="${esc(d.photo)}" alt="">`:`<span class="${c}" style="background:${COLORS[d.color||0]}">${esc((d.name||"?").trim().slice(0,1))}</span>`;return d.frame?`<span class="fr f${d.frame}">${i}</span>`:i};
 const nameOf=(a,id)=>(a.find(x=>x.id===id)||{name:"—"}).name;
 const empty=(a,b)=>`<section class="card center"><h2>${a}</h2><p class="muted" style="margin:0">${b}</p></section>`;
 
 function landing(){
-  const F=[["مواد وفصول منظمة","تبويب لكل مادة، وفلتر لكل فصل دراسي."],["صوتك يتسجل مرة واحدة","استفتاء واحد لكل سؤال بدون تكرار."],["ملف بهويتك","صورة ولقب وإطار يعبّرون عنك."]];
-  return `<section class="card center"><h2>سجّل دخولك للمتابعة</h2><p class="muted">الدخول مطلوب حتى تشوف الاستفتاءات وتجاوب عليها.</p><div class="row mid"><button class="btn" data-act="login">الدخول بحساب Google</button></div><p class="err" role="alert" style="margin-top:12px">${lm}</p><p class="muted" style="margin:0">إذا فتحت الرابط من واتساب أو إنستغرام، افتحه بمتصفح Chrome أو Safari.</p></section>${F.map(f=>`<div class="item"><div><b>${f[0]}</b><div class="muted">${f[1]}</div></div></div>`).join("")}`;
+  return `<section class="card center"><h2>سجّل دخولك للمتابعة</h2><p class="muted">الدخول مطلوب حتى تشوف الاستفتاءات وتجاوب عليها.</p><div class="row mid"><button class="btn" data-act="login">الدخول بحساب Google</button></div><p class="err" role="alert" style="margin-top:12px">${lm}</p><p class="muted" style="margin:0">إذا فتحت الرابط من واتساب أو إنستغرام، افتحه بمتصفح Chrome أو Safari.</p></section>`;
 }
 function home(){
   const d={...ME,name:ME.name||user.displayName||""},done=QS.filter(q=>MY[q.id]!==undefined).length;
@@ -145,16 +164,23 @@ function Q(){
   const list=QS.filter(q=>q.sub===cs&&(cm==="all"||q.sem===cm));
   const cards=list.map(q=>{
     const a=MY[q.id],done=a!==undefined;
-    return `<section class="card"><span class="tag">${esc(nameOf(SEM,q.sem))}</span><p class="q">${esc(q.text)}</p>${q.opts.map((o,k)=>`<button class="opt ${done&&k===a?"sel":""}" data-act="pick" data-id="${q.id}" data-k="${k}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}${done?`<p class="note">تم تسجيل صوتك.</p>`:""}</section>`}).join("");
+    return `<section class="card"><span class="tag">${esc(nameOf(SEM,q.sem))}</span><p class="q">${esc(q.text)}</p>${q.opts.map((o,k)=>`<button class="opt ${!done?"":k===q.ans?"ok":k===a?"bad":""}" data-act="pick" data-id="${q.id}" data-k="${k}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}${done?`<p class="note">${a===q.ans?"إجابة صحيحة.":"إجابة خاطئة، الصحيحة: "+esc(q.opts[q.ans])}</p>`:""}</section>`}).join("");
   return tabs+chips+(cards||empty("ما في استفتاءات هنا","جرّب فصلاً ثانياً أو ارجع لاحقاً."));
 }
 function profile(){
   const v={name:ME.name||user.displayName||"",...ME,...(PD||{})};
   if(pc===null)pc=ME.color||0;if(pf===null)pf=ME.frame||0;
   const ph=pp===undefined?ME.photo:pp,pv={name:v.name,color:pc,frame:pf,photo:ph};
-  const ans=QS.filter(q=>MY[q.id]!==undefined),subs=new Set(ans.map(q=>q.sub)).size,pct=QS.length?Math.round(ans.length*100/QS.length):0;
-  return `<section class="card"><div class="who">${av(pv,"lg")}<div><h2 style="margin:0">${esc(v.name)||"ملفي"}</h2>${v.nick?`<span class="tag">${esc(v.nick)}</span>`:""}<p class="muted" style="margin:0">${esc(user.email||"")} · ${isAdmin?"مدرّس":"طالب"}</p></div></div>
-<div class="stats"><div class="stat"><b>${ans.length}</b><span>استفتاء مجاب</span></div><div class="stat"><b>${subs}</b><span>مادة</span></div><div class="stat"><b>${pct}%</b><span>نسبة المشاركة</span></div></div>
+  const t=tally(),L=lvl(t.c),pct=t.a?Math.round(t.c*100/t.a):0;
+  const per=SUB.map(s=>{const a=t.list.filter(q=>q.sub===s.id),c=a.filter(q=>MY[q.id]===q.ans).length;return a.length?`<div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between"><span>${esc(s.name)}</span><span class="muted">${c} / ${a.length}</span></div><div class="prog"><i style="width:${Math.round(c*100/a.length)}%"></i></div></div>`:""}).join("");
+  return `<section class="card pf"><div class="cv"></div><div class="pb"><div class="pav">${av(pv,"xl")}</div>
+<h2 style="margin:12px 0 4px;font-size:1.4rem">${esc(v.name)||"ملفي"}</h2>${v.nick?`<div class="muted" style="margin-bottom:10px">«${esc(v.nick)}»</div>`:""}
+<span class="rk">${L.name}</span><span class="tag">${isAdmin?"مدرّس":"طالب"}</span>
+${v.stage?`<p class="muted" style="margin:12px 0 0">${esc(v.stage)}</p>`:""}${v.bio?`<p style="margin:12px 0 0">${esc(v.bio)}</p>`:""}
+<div class="stats"><div class="stat"><b>${t.a}</b><span>إجابة</span></div><div class="stat"><b>${t.c}</b><span>صحيحة</span></div><div class="stat"><b>${pct}%</b><span>الدقة</span></div></div>
+<div style="text-align:start"><div class="muted" style="display:flex;justify-content:space-between;gap:8px"><span>مستواك: ${L.name}</span><span>${L.next?`${L.next[1]-t.c} صحيحة للوصول إلى «${L.next[0]}»`:"أعلى مستوى"}</span></div><div class="prog"><i style="width:${L.pct}%"></i></div></div></div></section>
+${per?`<section class="card"><h2>أداؤك بالمواد</h2>${per}</section>`:""}
+<section class="card"><h2>تعديل الملف</h2>
 <div class="row" style="margin:0 0 16px"><button class="ghost sm" data-act="photo">${ph?"تغيير الصورة":"إضافة صورة"}</button>${ph?`<button class="ghost danger sm" data-act="nophoto">إزالة الصورة</button>`:""}<input id="pfile" type="file" accept="image/*" hidden></div>
 <label>الاسم<input id="pname" maxlength="30" value="${esc(v.name)}"></label>
 <label>اللقب<input id="pnick" maxlength="30" placeholder="مثلاً: عاشق الشبكات" value="${esc(v.nick||"")}"></label>
@@ -169,13 +195,13 @@ const welcome=()=>{const n=ME.nick||ME.name||user.displayName||"";return `<div c
 const del=(t,id)=>`<button class="ghost danger sm ${armed===id?"armed":""}" data-act="del" data-t="${t}" data-id="${id}">${armed===id?"تأكيد":"حذف"}</button>`;
 function AL(){
   const lst=(t,a)=>a.length?a.map(x=>`<div class="item"><span>${esc(x.name)}</span>${del(t,x.id)}</div>`).join(""):`<p class="muted">ما في شي بعد.</p>`;
-  const qs=QS.map(q=>{const r=RES[q.id]||[],n=r.length;
-    return `<div class="card"><span class="tag">${esc(nameOf(SUB,q.sub))}</span><span class="tag">${esc(nameOf(SEM,q.sem))}</span><p class="q" style="font-size:1.05rem">${esc(q.text)}</p>${q.opts.map((o,k)=>{const p=n?Math.round(r.filter(x=>x===k).length*100/n):0;return `<div class="bar"><span class="fill" style="width:${p}%"></span><span>${esc(o)}</span><b>${p}%</b></div>`}).join("")}<div class="item" style="border:0;padding:6px 0 0"><span class="muted">${n} إجابة</span>${del("questions",q.id)}</div></div>`}).join("");
+  const one=q=>{const r=RES[q.id]||[],n=r.length;return `<div class="card"><span class="tag">${esc(nameOf(SEM,q.sem))}</span><p class="q" style="font-size:1.05rem">${esc(q.text)}</p>${q.opts.map((o,k)=>{const p=n?Math.round(r.filter(x=>x===k).length*100/n):0,ok=k===q.ans;return `<div class="bar" style="${ok?"border-color:var(--good)":""}"><span class="fill" style="width:${p}%;${ok?"background:color-mix(in srgb,var(--good) 28%,var(--card))":""}"></span><span>${ok?"✓ ":""}${esc(o)}</span><b>${p}%</b></div>`}).join("")}<div class="item" style="border:0;padding:6px 0 0"><span class="muted">${n} إجابة</span>${del("questions",q.id)}</div></div>`};
+  const qs=SUB.map(s=>{const l=QS.filter(q=>q.sub===s.id);return l.length?`<h3 class="gh">${esc(s.name)} (${l.length})</h3>`+l.map(one).join(""):""}).join("");
   return `<h2>المواد</h2>${lst("subjects",SUB)}<h2 style="margin-top:20px">الفصول</h2>${lst("semesters",SEM)}<h2 style="margin-top:24px">الاستفتاءات (${QS.length})</h2>${qs||empty("ما في استفتاءات بعد","أضف أول استفتاء من النموذج فوق.")}`;
 }
 function admin(){
   return `<section class="card"><h2>مادة أو فصل جديد</h2><div class="add"><label>اسم المادة<input id="nsub" maxlength="40"></label><button class="btn" data-act="addsub">أضف</button></div><div class="add" style="margin-top:12px"><label>اسم الفصل<input id="nsem" maxlength="40" placeholder="مثلاً: الفصل الأول"></label><button class="btn" data-act="addsem">أضف</button></div></section>
-<section class="card"><h2>استفتاء جديد</h2><label>المادة<select id="fsub"></select></label><label>الفصل<select id="fsem"></select></label><label>نص السؤال<textarea id="ftext" rows="2"></textarea></label><label>الخيارات، كل خيار بسطر<textarea id="fopts" rows="4"></textarea></label><p id="ferr" class="err" role="alert"></p><button class="btn" data-act="addq">أضف الاستفتاء</button></section><div id="alist">${AL()}</div>`;
+<section class="card"><h2>استفتاء جديد</h2><label>المادة<select id="fsub"></select></label><label>الفصل<select id="fsem"></select></label><label>نص السؤال<textarea id="ftext" rows="2"></textarea></label><div class="muted" style="margin-bottom:8px">الخيارات، واضغط «صحيح» على الإجابة الصحيحة</div><div id="opts">${orow()}${orow()}</div><div class="row" style="margin:0 0 14px"><button class="ghost sm" data-act="addopt">إضافة خيار</button></div><p id="ferr" class="err" role="alert"></p><button class="btn" data-act="addq">أضف الاستفتاء</button></section><div id="alist">${AL()}</div>`;
 }
 function fillSel(){
   [["#fsub",SUB],["#fsem",SEM]].forEach(([s,a])=>{const e=$(s);if(!e)return;const v=e.value;e.innerHTML=a.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("");if(a.some(x=>x.id===v))e.value=v})
@@ -214,6 +240,9 @@ document.addEventListener("click",e=>{
   if(a==="frame"){stash();pf=+el.dataset.k;return render()}
   if(a==="photo")return $("#pfile").click();
   if(a==="nophoto"){stash();pp="";return render()}
+  if(a==="addopt"){const b=$("#opts");if(b.children.length<8)b.insertAdjacentHTML("beforeend",orow());return}
+  if(a==="rmopt"){if($("#opts").children.length>2)el.parentElement.remove();return}
+  if(a==="mark"){document.querySelectorAll(".mk").forEach(b=>b.setAttribute("aria-pressed",b===el));return}
   if(a==="wl"){WL=false;return render()}
   if(a==="saveprof"){
     const n=$("#pname").value.trim();if(!n){$("#perr").textContent="اكتب اسماً.";return}
@@ -226,11 +255,13 @@ document.addEventListener("click",e=>{
     const i=$(a==="addsub"?"#nsub":"#nsem"),v=i.value.trim();if(!v)return;
     addDoc(collection(fs,a==="addsub"?"subjects":"semesters"),{name:v,t:Date.now()}).then(()=>{i.value=""});return}
   if(a==="addq"){
-    const text=$("#ftext").value.trim(),opts=$("#fopts").value.split("\n").map(s=>s.trim()).filter(Boolean),sub=$("#fsub").value,sem=$("#fsem").value;
+    const text=$("#ftext").value.trim(),sub=$("#fsub").value,sem=$("#fsem").value,opts=[];let ans=-1;
+    document.querySelectorAll("#opts .orow").forEach(r=>{const t=r.querySelector(".oi").value.trim();if(t){opts.push(t);if(r.querySelector(".mk").getAttribute("aria-pressed")==="true")ans=opts.length-1}});
     if(!sub||!sem)return ferr("أضف مادة وفصلاً أولاً.");
     if(!text)return ferr("اكتب نص السؤال.");
-    if(opts.length<2)return ferr("أضف خيارين على الأقل، كل خيار بسطر.");
-    addDoc(collection(fs,"questions"),{text,opts,sub,sem,t:Date.now()}).then(()=>{$("#ftext").value="";$("#fopts").value="";ferr("")}).catch(()=>ferr("ما انحفظ الاستفتاء، حاول مرة ثانية."));return}
+    if(opts.length<2)return ferr("أضف خيارين على الأقل.");
+    if(ans<0)return ferr("حدد الإجابة الصحيحة بزر «صحيح».");
+    addDoc(collection(fs,"questions"),{text,opts,ans,sub,sem,t:Date.now()}).then(()=>{$("#ftext").value="";$("#opts").innerHTML=orow()+orow();ferr("")}).catch(()=>ferr("ما انحفظ الاستفتاء، حاول مرة ثانية."));return}
   if(a==="del"){
     const t=el.dataset.t;
     if(armed!==id){armed=id;return refresh()}
