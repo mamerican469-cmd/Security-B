@@ -26,7 +26,17 @@
     if(c&&m.firstChild===c)return;
     if(c)c.remove();
     var d=document.createElement("a");
-    d.id="devcard";d.href="https://t.me/y_lo7";d.target="_blank";d.rel="noopener noreferrer";
+    d.id="devcard";d.href="https://t.me/y_lo7";
+    d.addEventListener("click",function(e){
+      e.preventDefault();
+      var hid=false,h=function(){if(document.hidden)hid=true};
+      document.addEventListener("visibilitychange",h);
+      location.href="tg://resolve?domain=y_lo7";
+      setTimeout(function(){
+        document.removeEventListener("visibilitychange",h);
+        if(!hid&&!document.hidden)window.open("https://web.telegram.org/k/#@y_lo7","_blank");
+      },1800);
+    });
     d.setAttribute("aria-label","حساب المطور محمد عبد الرضا على تلكرام");
     d.innerHTML=HTML;
     m.insertBefore(d,m.firstChild);
