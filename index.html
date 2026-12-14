@@ -168,7 +168,7 @@ textarea{resize:vertical}
 </div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,signInWithCredential,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,collection,doc,addDoc,setDoc,deleteDoc,onSnapshot,query,orderBy,where} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const ADMIN="maniron4200@gmail.com";
 const app=initializeApp({apiKey:"AIzaSyAI71lP4EjxcHTxR4myZjv3X8wd2duIApw",authDomain:"security-8a6bd.firebaseapp.com",projectId:"security-8a6bd",storageBucket:"security-8a6bd.firebasestorage.app",messagingSenderId:"494243145708",appId:"1:494243145708:web:db4b9208908a2695cbc2c9"});
@@ -376,6 +376,15 @@ onAuthStateChanged(auth,u=>{
   if(isAdmin)snap(collection(fs,"players"),s=>{PL={};s.docs.forEach(d=>{PL[d.id]=d.data()})});
   if(isAdmin)snap(collection(fs,"responses"),s=>{RES={};RAW=[];s.docs.forEach(d=>{const r=d.data();RAW.push(r);(RES[r.qid]=RES[r.qid]||[]).push(r.k)})});
 });
+const gs=document.createElement("script");
+gs.src="https://accounts.google.com/gsi/client";
+gs.onload=()=>{
+  google.accounts.id.initialize({client_id:"494243145708-u5envg1hdkl8vjo7f0meio96hmj067oe.apps.googleusercontent.com",callback:r=>signInWithCredential(auth,GoogleAuthProvider.credential(r.credential)).catch(x=>{lm="ما تم الدخول: "+x.code;render()})});
+  const draw=()=>{const b=$('[data-act="login"]');if(!b)return;const d=document.createElement("div");b.replaceWith(d);google.accounts.id.renderButton(d,{theme:"filled_blue",size:"large",locale:"ar"})};
+  new MutationObserver(draw).observe($("#main"),{childList:true});
+  draw();
+};
+document.head.append(gs);
 </script>
 </body>
 </html>
