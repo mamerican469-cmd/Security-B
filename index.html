@@ -51,18 +51,28 @@ textarea{resize:vertical}
 .row.mid{justify-content:center}
 .add{display:flex;gap:8px;align-items:flex-end}
 .add label{flex:1;margin:0}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}
-.stab{flex:none;font:inherit;cursor:pointer;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 18px}
-.stab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.chip{font:inherit;font-size:.88rem;cursor:pointer;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px 14px}
+/* ===== فلاتر المواد والفصول ===== */
+.flt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 4px;margin-bottom:16px;box-shadow:var(--shadow)}
+.fl{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--muted);margin:0 2px 8px}
+.fl::after{content:"";flex:1;height:1px;background:var(--line)}
+.tabs{position:relative;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.stab,.chip{flex:none;scroll-snap-align:center;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:inherit;cursor:pointer;color:var(--ink);background:var(--bg);border:1px solid var(--line);transition:background .15s,border-color .15s}
+.stab{border-radius:12px;padding:9px 16px;font-weight:500}
+.chip{border-radius:99px;padding:6px 14px;font-size:.88rem;color:var(--muted)}
+.stab em,.chip em{font-style:normal;font-size:.74rem;font-weight:600;min-width:22px;text-align:center;padding:0 7px;border-radius:99px;background:var(--tint);color:var(--accent)}
+.stab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 35%,transparent)}
+.stab[aria-selected="true"] em{background:rgba(255,255,255,.22);color:var(--on)}
 .chip[aria-pressed="true"]{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:600}
+.chip[aria-pressed="true"] em{background:var(--accent);color:var(--on)}
+.chip.z:not([aria-pressed="true"]){opacity:.55}
 .q{font-size:1.25rem;line-height:1.5;font-weight:700;margin:12px 0 16px}
 .opt{display:block;width:100%;text-align:start;font:inherit;font-size:1.02rem;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;cursor:pointer}
 .opt:hover:not(:disabled){border-color:var(--accent);background:var(--tint)}
 .opt.sel{border-color:var(--accent);background:var(--tint);font-weight:600}
 .opt:disabled{cursor:default}
-.note{background:var(--tint);padding:10px 16px;border-radius:10px;margin:0}
+.opt.gone{opacity:.28;text-decoration:line-through}
+.note{background:var(--tint);padding:10px 16px;border-radius:10px;margin:0 0 10px}
 .bar{position:relative;display:flex;justify-content:space-between;gap:12px;padding:8px 14px;margin-bottom:6px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .bar .fill{position:absolute;inset-block:0;inset-inline-start:0;background:var(--tint)}
 .bar>*:not(.fill){position:relative}
@@ -147,12 +157,32 @@ textarea{resize:vertical}
 .sw{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
 .sw button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
 .sw button[aria-pressed="true"]{border-color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:10px;margin:16px 0}
 .stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center}
 .stat b{display:block;font-size:1.5rem;color:var(--accent);line-height:1.3}
 .stat span{font-size:.8rem;color:var(--muted)}
 .prog{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--accent)}
+/* ===== البطاقات السحرية ===== */
+.wallet{display:flex;align-items:center;gap:16px;padding:14px 18px;margin-bottom:16px;border-radius:18px;color:#EFE9FF;position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% 0%,#4A2A7A 0%,#140F26 68%);box-shadow:var(--shadow)}
+.wallet .prog{background:rgba(255,255,255,.15)}
+.wallet small{display:block;color:#C9BFE6;font-size:.82rem}
+.wc{flex:none;position:relative;overflow:hidden;width:52px;height:70px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#F2C14E,#D6559B 55%,#7B4FD1);transform:rotate(-6deg);box-shadow:0 0 18px rgba(214,85,155,.55)}
+.wc b{position:relative;z-index:1;font-size:1.6rem;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.wc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:250% 100%;animation:shine 3s linear infinite}
+@keyframes shine{from{background-position:150% 0}to{background-position:-50% 0}}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.mc{font:inherit;font-size:.78rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center;transition:transform .15s}
+.mc i{font-style:normal;font-size:1.35rem;line-height:1.3}
+.mc:hover:not(:disabled){border-color:var(--g)}
+.mc:disabled{opacity:.4;cursor:default}
+.mc[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff;font-weight:600;transform:translateY(-2px);box-shadow:0 6px 16px color-mix(in srgb,var(--g) 55%,transparent)}
+.t-fifty{--g:#3A6FD8}.t-second{--g:#1B8A57}.t-double{--g:#C98A0B}
+.pw{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.pw>span:first-child{font-size:1.6rem}
+.toast{position:fixed;inset-inline:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:12;margin:0 auto;max-width:420px;text-align:center;padding:12px 18px;border-radius:14px;background:linear-gradient(135deg,#7B4FD1,#D6559B);color:#fff;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.35);animation:pop .3s ease-out}
+@keyframes pop{from{transform:translateY(16px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wc::after{animation:none}.toast{animation:none}}
 </style>
 </head>
 <body>
@@ -176,7 +206,7 @@ const auth=getAuth(app),fs=getFirestore(app);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const COLORS=["#0B6B5B","#E8A317","#3A6FD8","#C2392B","#7B4FD1","#D6559B"];
-let user=null,isAdmin=false,loaded=false,view="home",SUB=[],SEM=[],QS=[],MY={},RES={},ME={},cs=null,cm="all",armed=null,msg="",lm="",pc=null,pf=null,pp,PD=null,WL=false,NEW=false,RAW=[],PL={},OPEN=null,unsubs=[];
+let user=null,isAdmin=false,loaded=false,view="home",SUB=[],SEM=[],QS=[],MY={},MYC={},ACT={},RT={},RES={},ME={},cs=null,cm="all",armed=null,msg="",lm="",pc=null,pf=null,pp,PD=null,WL=false,NEW=false,RAW=[],PL={},OPEN=null,unsubs=[];
 const LOGO=n=>`<svg width="${n}" height="${n}" viewBox="0 0 64 64" role="img" aria-label="شعار المنصة"><path d="M32 4 55 12v18c0 15-10 26-23 31C19 56 9 45 9 30V12Z" fill="#0B6B5B" stroke="#3FC3A8" stroke-width="2"/><path d="M32 10 49 16v14c0 11-7 20-17 24C22 50 15 41 15 30V16Z" fill="none" stroke="#3FC3A8" stroke-opacity=".35"/><circle cx="32" cy="27" r="7" fill="#E7F1EE"/><path d="M29 32h6l2 14H27Z" fill="#E7F1EE"/><circle cx="32" cy="27" r="2.5" fill="#12302B"/></svg>`;
 const MASC=`<svg class="mascot" viewBox="0 0 240 190" role="img" aria-label="طالب ملثم بعيون جاحظة يكتب على حاسوب ويراقبك"><defs><radialGradient id="gl" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#3FC3A8" stop-opacity=".45"/><stop offset="1" stop-color="#3FC3A8" stop-opacity="0"/></radialGradient></defs>
 <ellipse cx="120" cy="150" rx="105" ry="40" fill="url(#gl)"/>
@@ -195,7 +225,17 @@ const MASC=`<svg class="mascot" viewBox="0 0 240 190" role="img" aria-label="ط�
 <g id="bub"><rect x="158" y="4" width="78" height="28" rx="8" fill="#E7F1EE"/><text x="197" y="23" text-anchor="middle" font-size="14" fill="#12302B">أراقبك</text></g></svg>`;
 const orow=()=>`<div class="orow"><input class="oi" maxlength="100" placeholder="نص الخيار"><button class="mk" data-act="mark" aria-pressed="false">صحيح</button><button class="ghost danger sm" data-act="rmopt" aria-label="حذف الخيار">×</button></div>`;
 const LV=[["مستجد",0],["مدافع",5],["محلل",15],["خبير أمني",30]];
-const tally=()=>{const list=QS.filter(q=>MY[q.id]!==undefined);return{a:list.length,c:list.filter(q=>MY[q.id]===q.ans).length,list}};
+/* ===== البطاقات السحرية: كل 3 إجابات صحيحة = بطاقة، تنصرف بإحدى 3 قوى ===== */
+const PER=3;
+const MG={fifty:["✂️","حذف خيارين","يحذف خيارين خاطئين من السؤال."],second:["🛡️","فرصة ثانية","إذا أخطأت تقدر تجرب مرة ثانية."],double:["⚡","نقاط ×2","الإجابة الصحيحة تعطيك 20 نقطة بدل 10."]};
+const pts=(q,k,c)=>k===q.ans?(c==="double"?20:10):0;
+const tally=()=>{const list=QS.filter(q=>MY[q.id]!==undefined);return{a:list.length,c:list.filter(q=>MY[q.id]===q.ans).length,p:list.reduce((s,q)=>s+pts(q,MY[q.id],MYC[q.id]),0),list}};
+const avail=t=>Math.max(0,Math.floor(t.c/PER)-t.list.filter(q=>MYC[q.id]).length);
+const hid=q=>{const n=Math.min(2,q.opts.length-2);if(n<1)return[];const h=i=>[...q.id+i].reduce((s,ch)=>(s*31+ch.charCodeAt(0))>>>0,7);return q.opts.map((_,i)=>i).filter(i=>i!==q.ans).sort((x,y)=>h(x)-h(y)).slice(0,n)};
+const toast=m=>{const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2800)};
+const wallet=()=>{const t=tally(),n=avail(t),r=t.c%PER;return `<div class="wallet"><div class="wc"><b>${n}</b></div><div style="flex:1;min-width:0"><b>البطاقات السحرية</b><small>${r?`${PER-r} إجابة صحيحة تفصلك عن بطاقة جديدة`:`كل ${PER} إجابات صحيحة = بطاقة سحرية`}</small><div class="prog"><i style="width:${Math.round(r*100/PER)}%;background:#F2C14E"></i></div></div></div>`};
+const magicInfo=()=>wallet()+`<section class="card"><h2>قوى البطاقات</h2>${Object.keys(MG).map(c=>`<div class="pw"><span>${MG[c][0]}</span><span><b>${MG[c][1]}</b><div class="muted">${MG[c][2]}</div></span></div>`).join("")}<p class="muted" style="margin:8px 0 0">تظهر البطاقات فوق السؤال قبل ما تجاوب، وتنصرف بطاقة وحدة فقط لكل سؤال.</p></section>`;
+const tray=q=>{const n=avail(tally()),on=ACT[q.id]||"";if(n<1||RT[q.id]!==undefined)return"";return `<div class="mg" role="group" aria-label="البطاقات السحرية">${Object.keys(MG).map(c=>`<button class="mc t-${c}" data-act="card" data-id="${q.id}" data-c="${c}" aria-pressed="${on===c}" ${c==="fifty"&&q.opts.length<3?"disabled":""}><i>${MG[c][0]}</i>${MG[c][1]}</button>`).join("")}</div>`};
 const lvl=c=>{let i=0;LV.forEach((l,k)=>{if(c>=l[1])i=k});const n=LV[i+1];return{name:LV[i][0],next:n,pct:n?Math.round((c-LV[i][1])*100/(n[1]-LV[i][1])):100}};
 const FRN=["بدون إطار","ذهبي","زمردي","بنفسجي","قوس قزح","ملكي"];
 const av=(d,sz)=>{d=d||{};const c=`av ${sz||""}`,i=d.photo?`<img class="${c} ph" src="${esc(d.photo)}" alt="">`:`<span class="${c}" style="background:${COLORS[d.color||0]}">${esc((d.name||"?").trim().slice(0,1))}</span>`;return d.frame?`<span class="fr f${d.frame}">${i}</span>`:i};
@@ -209,17 +249,17 @@ const CROWN='<svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true" 
 const bannedV=()=>`<section class="card center"><h2>تم إيقاف حسابك</h2><p class="muted">تواصل مع المدرّس إذا تظن أن هذا خطأ.</p><div class="row mid"><button class="ghost" data-act="logout">تسجيل الخروج</button></div></section>`;
 function board(){
   const qm={},m={};QS.forEach(q=>qm[q.id]=q);
-  RAW.forEach(r=>{const q=qm[r.qid];if(!q)return;const u=m[r.uid]=m[r.uid]||{a:0,c:0,t:0};u.a++;if(r.k===q.ans)u.c++;u.t=Math.max(u.t,r.t||0)});
-  return Object.keys({...PL,...m}).filter(id=>id!==user.uid).map(id=>({id,d:PL[id]||{name:"مشارك"},a:0,c:0,t:0,...(m[id]||{})})).sort((x,y)=>y.c-x.c||(y.a?y.c/y.a:0)-(x.a?x.c/x.a:0)||y.a-x.a);
+  RAW.forEach(r=>{const q=qm[r.qid];if(!q)return;const u=m[r.uid]=m[r.uid]||{a:0,c:0,p:0,t:0};u.a++;if(r.k===q.ans){u.c++;u.p+=r.card==="double"?20:10}u.t=Math.max(u.t,r.t||0)});
+  return Object.keys({...PL,...m}).filter(id=>id!==user.uid).map(id=>({id,d:PL[id]||{name:"مشارك"},a:0,c:0,p:0,t:0,...(m[id]||{})})).sort((x,y)=>y.p-x.p||y.c-x.c||(y.a?y.c/y.a:0)-(x.a?x.c/x.a:0)||y.a-x.a);
 }
 function dash(){
   const rows=board(),tot=rows.reduce((x,r)=>x+r.a,0),cor=rows.reduce((x,r)=>x+r.c,0);
   const st=`<div class="dh"><div class="stat"><b>${rows.length}</b><span>مسجّل</span></div><div class="stat"><b>${tot}</b><span>إجابة</span></div><div class="stat"><b>${tot?Math.round(cor*100/tot):0}%</b><span>متوسط الدقة</span></div></div>`;
   if(!rows.length)return st+empty("ما أحد جاوب لحد الآن","أول من يجاوب على الأسئلة يظهر هنا بنقاطه وملفه.");
   const g=[["#F2C14E","#B8860B"],["#D5DCE0","#8C9AA3"],["#E0A37A","#9A5B2F"]],hh=[84,64,50];
-  const pod=[1,0,2].filter(i=>rows[i]&&rows[i].a).map(i=>{const r=rows[i];return `<div class="pdi">${i===0?CROWN:""}${av(r.d,i===0?"lg":"md")}<div class="pn">${esc(r.d.name||"مشارك")}</div><small>${r.c*10} نقطة</small><div class="ped" style="height:${hh[i]}px;background:linear-gradient(180deg,${g[i][0]},${g[i][1]})">${i+1}</div></div>`}).join("");
+  const pod=[1,0,2].filter(i=>rows[i]&&rows[i].a).map(i=>{const r=rows[i];return `<div class="pdi">${i===0?CROWN:""}${av(r.d,i===0?"lg":"md")}<div class="pn">${esc(r.d.name||"مشارك")}</div><small>${r.p} نقطة</small><div class="ped" style="height:${hh[i]}px;background:linear-gradient(180deg,${g[i][0]},${g[i][1]})">${i+1}</div></div>`}).join("");
   const list=rows.map((r,i)=>{const L=lvl(r.c),o=OPEN===r.id;
-    return `<div class="lr" ${r.d.banned?'style="opacity:.55"':""}><button class="lrb" data-act="who" data-id="${r.id}" aria-expanded="${o}"><span class="rkn" ${i===0?'style="color:#B8860B"':""}>${i+1}</span>${av(r.d)}<span class="lrn"><b>${esc(r.d.name||"مشارك")}</b><small>${r.d.nick?esc(r.d.nick)+" · ":""}${L.name}${r.d.banned?" · مطرود":""}</small></span><span class="lrp"><b>${r.c*10}</b><small>نقطة</small></span></button>${o?`<div class="lrd"><div class="stats"><div class="stat"><b>${r.a}</b><span>إجابة</span></div><div class="stat"><b>${r.c}</b><span>صحيحة</span></div><div class="stat"><b>${r.a?Math.round(r.c*100/r.a):0}%</b><span>الدقة</span></div></div>${r.d.stage?`<p class="muted" style="margin:0 0 6px">${esc(r.d.stage)}</p>`:""}${r.d.bio?`<p style="margin:0 0 6px">${esc(r.d.bio)}</p>`:""}<p class="muted" style="margin:0">${esc(r.d.email||"")}${r.t?" · آخر نشاط "+new Date(r.t).toLocaleDateString("ar",{day:"numeric",month:"short"}):""}</p><div class="row" style="margin-top:12px"><button class="ghost danger sm ${armed===r.id?"armed":""}" data-act="ban" data-id="${r.id}">${r.d.banned?"إلغاء الطرد":armed===r.id?"تأكيد الطرد":"طرد من المنصة"}</button></div></div>`:""}</div>`}).join("");
+    return `<div class="lr" ${r.d.banned?'style="opacity:.55"':""}><button class="lrb" data-act="who" data-id="${r.id}" aria-expanded="${o}"><span class="rkn" ${i===0?'style="color:#B8860B"':""}>${i+1}</span>${av(r.d)}<span class="lrn"><b>${esc(r.d.name||"مشارك")}</b><small>${r.d.nick?esc(r.d.nick)+" · ":""}${L.name}${r.d.banned?" · مطرود":""}</small></span><span class="lrp"><b>${r.p}</b><small>نقطة</small></span></button>${o?`<div class="lrd"><div class="stats"><div class="stat"><b>${r.a}</b><span>إجابة</span></div><div class="stat"><b>${r.c}</b><span>صحيحة</span></div><div class="stat"><b>${r.a?Math.round(r.c*100/r.a):0}%</b><span>الدقة</span></div></div>${r.d.stage?`<p class="muted" style="margin:0 0 6px">${esc(r.d.stage)}</p>`:""}${r.d.bio?`<p style="margin:0 0 6px">${esc(r.d.bio)}</p>`:""}<p class="muted" style="margin:0">${esc(r.d.email||"")}${r.t?" · آخر نشاط "+new Date(r.t).toLocaleDateString("ar",{day:"numeric",month:"short"}):""}</p><div class="row" style="margin-top:12px"><button class="ghost danger sm ${armed===r.id?"armed":""}" data-act="ban" data-id="${r.id}">${r.d.banned?"إلغاء الطرد":armed===r.id?"تأكيد الطرد":"طرد من المنصة"}</button></div></div>`:""}</div>`}).join("");
   return st+`<div class="pod">${pod}</div><h2>كل المتفاعلين</h2>${list}`;
 }
 function home(){
@@ -227,18 +267,19 @@ function home(){
   const d={...ME,name:ME.name||user.displayName||""},done=QS.filter(q=>MY[q.id]!==undefined).length;
   const subs=SUB.map(s=>{const t=QS.filter(q=>q.sub===s.id),a=t.filter(q=>MY[q.id]!==undefined).length;
     return `<div class="item"><div style="flex:1"><b>${esc(s.name)}</b><div class="muted">${a} من ${t.length} استفتاء</div><div class="prog"><i style="width:${t.length?a*100/t.length:0}%"></i></div></div><button class="ghost sm" data-act="open" data-id="${s.id}">فتح</button></div>`}).join("");
-  return `<section class="card"><div class="who">${av(d,"lg")}<div><h2 style="margin:0">أهلاً ${esc(d.name)}</h2>${d.nick?`<span class="tag">${esc(d.nick)}</span>`:""}<p class="muted" style="margin:0">${isAdmin?"مدرّس":"طالب"} · جاوبت على ${done} من ${QS.length}</p></div></div></section><section class="card"><h2>المواد</h2>${subs||`<p class="muted" style="margin:0">ما أضاف المدرّس مواد بعد.</p>`}</section>`;
+  return `<section class="card"><div class="who">${av(d,"lg")}<div><h2 style="margin:0">أهلاً ${esc(d.name)}</h2>${d.nick?`<span class="tag">${esc(d.nick)}</span>`:""}<p class="muted" style="margin:0">${isAdmin?"مدرّس":"طالب"} · جاوبت على ${done} من ${QS.length}</p></div></div></section>${magicInfo()}<section class="card"><h2>المواد</h2>${subs||`<p class="muted" style="margin:0">ما أضاف المدرّس مواد بعد.</p>`}</section>`;
 }
 function Q(){
   if(!SUB.length)return empty("ما في مواد بعد",isAdmin?"روح لتبويب الإدارة وأضف أول مادة.":"المدرّس ما أضاف مواد لحد الآن.");
   if(!SUB.some(s=>s.id===cs))cs=SUB[0].id;
-  const tabs=`<div class="tabs" role="tablist" aria-label="المواد">${SUB.map(s=>`<button class="stab" role="tab" aria-selected="${s.id===cs}" data-act="sub" data-id="${s.id}">${esc(s.name)}</button>`).join("")}</div>`;
-  const chips=`<div class="chips" role="group" aria-label="الفصل">${[{id:"all",name:"كل الفصول"},...SEM].map(s=>`<button class="chip" aria-pressed="${cm===s.id}" data-act="sem" data-id="${s.id}">${esc(s.name)}</button>`).join("")}</div>`;
+  const tabs=`<div class="tabs" role="tablist" aria-label="المواد">${SUB.map(s=>`<button class="stab" role="tab" aria-selected="${s.id===cs}" data-act="sub" data-id="${s.id}"><span>${esc(s.name)}</span><em>${QS.filter(q=>q.sub===s.id).length}</em></button>`).join("")}</div>`;
+  const chips=`<div class="tabs" role="group" aria-label="الفصل">${[{id:"all",name:"كل الفصول"},...SEM].map(s=>{const n=QS.filter(q=>q.sub===cs&&(s.id==="all"||q.sem===s.id)).length;return `<button class="chip ${n?"":"z"}" aria-pressed="${cm===s.id}" data-act="sem" data-id="${s.id}"><span>${esc(s.name)}</span><em>${n}</em></button>`}).join("")}</div>`;
+  const flt=`<section class="flt"><div class="fl">المادة</div>${tabs}<div class="fl">الفصل</div>${chips}</section>`;
   const list=QS.filter(q=>q.sub===cs&&(cm==="all"||q.sem===cm));
   const cards=list.map(q=>{
-    const a=MY[q.id],done=a!==undefined;
-    return `<section class="card"><span class="tag">${esc(nameOf(SEM,q.sem))}</span><p class="q">${esc(q.text)}</p>${q.opts.map((o,k)=>`<button class="opt ${!done?"":k===q.ans?"ok":k===a?"bad":""}" data-act="pick" data-id="${q.id}" data-k="${k}" ${done?"disabled":""}>${esc(o)}</button>`).join("")}${done?`<p class="note">${a===q.ans?"إجابة صحيحة.":"إجابة خاطئة، الصحيحة: "+esc(q.opts[q.ans])}</p>`:""}</section>`}).join("");
-  return tabs+chips+(cards||empty("ما في استفتاءات هنا","جرّب فصلاً ثانياً أو ارجع لاحقاً."));
+    const a=MY[q.id],done=a!==undefined,on=ACT[q.id]||"",rt=RT[q.id],gone=on==="fifty"&&!done?hid(q):[],uc=MYC[q.id];
+    return `<section class="card"><span class="tag">${esc(nameOf(SEM,q.sem))}</span><p class="q">${esc(q.text)}</p>${done?"":tray(q)}${q.opts.map((o,k)=>{const cl=done?(k===q.ans?"ok":k===a?"bad":""):(k===rt?"bad":gone.includes(k)?"gone":"");return `<button class="opt ${cl}" data-act="pick" data-id="${q.id}" data-k="${k}" ${done||k===rt||gone.includes(k)?"disabled":""}>${esc(o)}</button>`}).join("")}${!done&&rt!==undefined?`<p class="note">🛡️ أخطأت، بس عندك فرصة ثانية. اختر مرة ثانية.</p>`:""}${done?`<p class="note">${a===q.ans?"إجابة صحيحة "+(uc==="double"?"+20 نقطة ⚡":"+10 نقاط")+".":"إجابة خاطئة، الصحيحة: "+esc(q.opts[q.ans])}${uc?` · استخدمت ${MG[uc][0]} ${MG[uc][1]}`:""}</p>`:""}</section>`}).join("");
+  return (isAdmin?"":wallet())+flt+(cards||empty("ما في استفتاءات هنا","جرّب فصلاً ثانياً أو ارجع لاحقاً."));
 }
 function profile(){
   const v={name:ME.name||user.displayName||"",...ME,...(PD||{})};
@@ -250,7 +291,7 @@ function profile(){
 <h2 style="margin:12px 0 4px;font-size:1.4rem">${esc(v.name)||"ملفي"}</h2>${v.nick?`<div class="muted" style="margin-bottom:10px">«${esc(v.nick)}»</div>`:""}
 <span class="rk">${L.name}</span><span class="tag">${isAdmin?"مدرّس":"طالب"}</span>
 ${v.stage?`<p class="muted" style="margin:12px 0 0">${esc(v.stage)}</p>`:""}${v.bio?`<p style="margin:12px 0 0">${esc(v.bio)}</p>`:""}
-<div class="stats"><div class="stat"><b>${t.a}</b><span>إجابة</span></div><div class="stat"><b>${t.c}</b><span>صحيحة</span></div><div class="stat"><b>${pct}%</b><span>الدقة</span></div></div>
+<div class="stats"><div class="stat"><b>${t.a}</b><span>إجابة</span></div><div class="stat"><b>${t.c}</b><span>صحيحة</span></div><div class="stat"><b>${pct}%</b><span>الدقة</span></div><div class="stat"><b>${t.p}</b><span>نقطة</span></div><div class="stat"><b>${avail(t)}</b><span>بطاقة 🃏</span></div></div>
 <div style="text-align:start"><div class="muted" style="display:flex;justify-content:space-between;gap:8px"><span>مستواك: ${L.name}</span><span>${L.next?`${L.next[1]-t.c} صحيحة للوصول إلى «${L.next[0]}»`:"أعلى مستوى"}</span></div><div class="prog"><i style="width:${L.pct}%"></i></div></div></div></section>
 ${per?`<section class="card"><h2>أداؤك بالمواد</h2>${per}</section>`:""}
 <section class="card"><h2>تعديل الملف</h2>
@@ -264,7 +305,7 @@ ${per?`<section class="card"><h2>أداؤك بالمواد</h2>${per}</section>`
 <p id="perr" class="err" role="alert"></p><button class="btn" data-act="saveprof">حفظ الملف</button><p class="ok-msg" role="status">${msg}</p>
 <div class="row"><button class="ghost" data-act="logout">تسجيل الخروج</button></div></section>`;
 }
-const welcome=()=>{const n=ME.nick||ME.name||user.displayName||"";return `<div class="ov" role="dialog" aria-modal="true" aria-label="رسالة ترحيب"><div class="card center" style="max-width:360px;margin:0">${av({...ME,name:ME.name||n},"lg")}<h2 style="margin:12px 0 6px">${NEW?"أهلاً بك":"أهلاً بعودتك"} يا ${esc(n)}</h2><p class="muted">${NEW?"سعدنا بانضمامك لمنصة الاستفتاءات. اختر مادتك وسجّل رأيك، وجهّز ملفك الشخصي بالصورة واللقب والإطار اللي يعجبك.":"يسعدنا شوفتك مرة ثانية. يمكن في استفتاءات جديدة تنتظرك."}</p><div class="row mid"><button class="btn" data-act="wl">ابدأ</button></div></div></div>`};
+const welcome=()=>{const n=ME.nick||ME.name||user.displayName||"";return `<div class="ov" role="dialog" aria-modal="true" aria-label="رسالة ترحيب"><div class="card center" style="max-width:360px;margin:0">${av({...ME,name:ME.name||n},"lg")}<h2 style="margin:12px 0 6px">${NEW?"أهلاً بك":"أهلاً بعودتك"} يا ${esc(n)}</h2><p class="muted">${NEW?"سعدنا بانضمامك لمنصة الاستفتاءات. اختر مادتك وسجّل رأيك، واجمع البطاقات السحرية، وجهّز ملفك الشخصي بالصورة واللقب والإطار اللي يعجبك.":"يسعدنا شوفتك مرة ثانية. يمكن في استفتاءات جديدة تنتظرك."}</p><div class="row mid"><button class="btn" data-act="wl">ابدأ</button></div></div></div>`};
 const del=(t,id)=>`<button class="ghost danger sm ${armed===id?"armed":""}" data-act="del" data-t="${t}" data-id="${id}">${armed===id?"تأكيد":"حذف"}</button>`;
 function AL(){
   const lst=(t,a)=>a.length?a.map(x=>`<div class="item"><span>${esc(x.name)}</span>${del(t,x.id)}</div>`).join(""):`<p class="muted">ما في شي بعد.</p>`;
@@ -279,6 +320,12 @@ function admin(){
 function fillSel(){
   [["#fsub",SUB],["#fsem",SEM]].forEach(([s,a])=>{const e=$(s);if(!e)return;const v=e.value;e.innerHTML=a.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("");if(a.some(x=>x.id===v))e.value=v})
 }
+function centerSel(){
+  document.querySelectorAll('.stab[aria-selected="true"],.chip[aria-pressed="true"]').forEach(e=>{
+    const c=e.parentElement,rtl=getComputedStyle(c).direction==="rtl",mid=e.offsetLeft+e.offsetWidth/2-c.clientWidth/2;
+    c.scrollLeft=rtl?mid-(c.scrollWidth-c.clientWidth):mid;
+  });
+}
 function render(){
   $("#head").innerHTML=user?`<header class="hero hh">${LOGO(40)}<div><h1>منصة الاستفتاءات</h1><p>اختر مادتك وسجّل رأيك.</p></div>${MASC}</header>`:`<header class="hero big">${LOGO(56)}<h1>منصة الاستفتاءات</h1><p>لطلبة الأمن السيبراني</p>${MASC}<p class="term">الجلسة جاهزة<span class="cur"></span></p></header>`;
   const bn=user&&!isAdmin&&ME.banned;$("#nav").hidden=!user||bn;$("#adm").hidden=!isAdmin;
@@ -286,6 +333,7 @@ function render(){
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===view));
   $("#main").innerHTML=(!user?landing():bn?bannedV():!loaded?empty("لحظة…","جاري التحميل."):view==="q"?Q():view==="me"?profile():view==="admin"?admin():home())+(user&&loaded&&WL&&!bn?welcome():"");
   if(user&&view==="admin")fillSel();
+  if(user&&view==="q")centerSel();
 }
 function refresh(){
   const l=$("#alist");
@@ -336,9 +384,18 @@ document.addEventListener("click",e=>{
     const n=$("#pname").value.trim();if(!n){$("#perr").textContent="اكتب اسماً.";return}
     const o={name:n,nick:$("#pnick").value.trim(),color:pc||0,frame:pf||0,stage:$("#pstage").value.trim(),bio:$("#pbio").value.trim(),email:user.email||""};if(pp!==undefined)o.photo=pp;
     setDoc(doc(fs,"players",user.uid),o,{merge:true}).then(()=>{msg="انحفظ الملف.";pp=undefined;PD=null;pf=null;pc=null;render()}).catch(()=>{$("#perr").textContent="ما انحفظ الملف، حاول مرة ثانية."});return}
+  if(a==="card"){
+    if(MY[id]!==undefined||RT[id]!==undefined)return;
+    const c=el.dataset.c;if(ACT[id]===c)delete ACT[id];else if(avail(tally())>0)ACT[id]=c;
+    return render()}
   if(a==="pick"){
-    if(MY[id]!==undefined)return;const k=+el.dataset.k;MY[id]=k;render();
-    setDoc(doc(fs,"responses",user.uid+"_"+id),{qid:id,uid:user.uid,k,t:Date.now()}).catch(()=>{delete MY[id];render()});return}
+    if(MY[id]!==undefined)return;const k=+el.dataset.k,q=QS.find(x=>x.id===id);if(!q)return;
+    const c=ACT[id]||"";
+    if(c==="second"&&k!==q.ans&&RT[id]===undefined){RT[id]=k;return render()}
+    MY[id]=k;if(c)MYC[id]=c;delete ACT[id];delete RT[id];render();
+    if(k===q.ans&&tally().c%PER===0)toast("🎉 حصلت على بطاقة سحرية جديدة!");
+    const o={qid:id,uid:user.uid,k,t:Date.now()};if(c)o.card=c;
+    setDoc(doc(fs,"responses",user.uid+"_"+id),o).catch(()=>{delete MY[id];delete MYC[id];render()});return}
   if(a==="addsub"||a==="addsem"){
     const i=$(a==="addsub"?"#nsub":"#nsem"),v=i.value.trim();if(!v)return;
     addDoc(collection(fs,a==="addsub"?"subjects":"semesters"),{name:v,t:Date.now()}).then(()=>{i.value=""});return}
@@ -363,7 +420,7 @@ const snap=(q,fn)=>unsubs.push(onSnapshot(q,s=>{fn(s);refresh()},()=>{loaded=tru
 render();
 onAuthStateChanged(auth,u=>{
   stop();user=u;
-  if(!u){WL=false;isAdmin=false;loaded=true;SUB=[];SEM=[];QS=[];MY={};RES={};ME={};view="home";return render()}
+  if(!u){WL=false;isAdmin=false;loaded=true;SUB=[];SEM=[];QS=[];MY={};MYC={};ACT={};RT={};RES={};ME={};view="home";return render()}
   isAdmin=(u.email||"").toLowerCase()===ADMIN&&u.emailVerified;
   WL=true;NEW=false;loaded=false;render();
   const to=setTimeout(()=>{loaded=true;render()},10000);
@@ -372,7 +429,7 @@ onAuthStateChanged(auth,u=>{
   snap(query(collection(fs,"semesters"),orderBy("t")),s=>{SEM=list()(s)});
   snap(query(collection(fs,"questions"),orderBy("t")),s=>{QS=list()(s);loaded=true;clearTimeout(to)});
   snap(doc(fs,"players",u.uid),s=>{ME=s.exists()?s.data():{};if(!s.exists()&&!s.metadata.fromCache&&(NEW=true))setDoc(doc(fs,"players",u.uid),{name:u.displayName||(u.email||"").split("@")[0],color:0,email:u.email||""},{merge:true}).catch(()=>{})});
-  snap(query(collection(fs,"responses"),where("uid","==",u.uid)),s=>{MY={};s.docs.forEach(d=>{MY[d.data().qid]=d.data().k})});
+  snap(query(collection(fs,"responses"),where("uid","==",u.uid)),s=>{MY={};MYC={};s.docs.forEach(d=>{const r=d.data();MY[r.qid]=r.k;if(r.card)MYC[r.qid]=r.card})});
   if(isAdmin)snap(collection(fs,"players"),s=>{PL={};s.docs.forEach(d=>{PL[d.id]=d.data()})});
   if(isAdmin)snap(collection(fs,"responses"),s=>{RES={};RAW=[];s.docs.forEach(d=>{const r=d.data();RAW.push(r);(RES[r.qid]=RES[r.qid]||[]).push(r.k)})});
 });
